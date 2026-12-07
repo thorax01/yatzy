@@ -2,8 +2,12 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yatzy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#100b07">
 <style>
 :root{
   --felt:#1f5e3b; --felt-dark:#0f3420; --wood:#4f321d; --wood-light:#8a5a35;
@@ -13,6 +17,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
   font-family:"Segoe UI",system-ui,sans-serif;
   background:radial-gradient(ellipse at top,#2c2219,#100b07 75%);
   color:var(--paper); min-height:100vh;
@@ -27,7 +32,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:44px;ma
    background:linear-gradient(180deg,#f7e2a8,#c9902f);-webkit-background-clip:text;background-clip:text;color:transparent;
    text-shadow:0 2px 18px rgba(217,164,65,.25)}
 .hdr-right{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
-.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--paper);padding:8px 14px;border-radius:999px}
+.ghost{white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--paper);padding:8px 14px;border-radius:999px}
 .ghost:hover{background:rgba(255,255,255,.12)}
 
 /* ---------- Bordet ---------- */
@@ -109,6 +114,30 @@ td.pick.zero{color:rgba(181,72,59,.55)}
 td.pick.zero:hover{background:#e7b0a6;color:var(--red)}
 td.pick.best{color:#2f7d50;font-weight:700}
 td.flash{animation:flash .9s ease-out}
+/* ---------- Telefon ---------- */
+@media (hover:none){.hint{display:none}}
+@media (max-width:600px){
+  :root{--s:52px}
+  body{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));align-items:flex-start}
+  .app{gap:12px}
+  h1{font-size:28px}
+  .hdr-right{gap:6px;font-size:12px}
+  .ghost{padding:6px 10px;font-size:13px}
+  #record{flex-basis:100%;text-align:right;order:-1}
+  .table{padding:8px;border-radius:20px}
+  .felt{min-height:0;padding:14px 10px;border-radius:14px;gap:8px}
+  .turn .who{font-size:21px}
+  .turn .info{font-size:12.5px}
+  .tray{gap:12px;padding:44px 0 4px;flex-wrap:nowrap}
+  .die-slot{height:calc(var(--s) + 34px)}
+  .held-tag{font-size:9px;padding:2px 6px}
+  .roll{padding:12px 34px;font-size:17px}
+  .card{padding:10px 8px}
+  .card h2{display:none}
+  table{font-size:14px}
+  th,td{height:25px;padding:3px 4px}
+  th{font-size:12px}
+}
 @keyframes flash{0%{background:var(--accent)}100%{background:transparent}}
 .bonus-prog{font-size:11px;color:var(--muted);font-weight:500}
 
@@ -482,6 +511,7 @@ soundBtn.addEventListener('click',()=>{sfx.toggle(); paintSound();});
 paintSound();
 
 // ---------- Init ----------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 buildDice(); renderSetup(); renderDice(); renderScore(); showRecord();
 </script>
 </body>
